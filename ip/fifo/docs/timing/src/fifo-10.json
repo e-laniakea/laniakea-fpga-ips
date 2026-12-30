@@ -1,0 +1,85 @@
+{
+  "signal": [
+    {
+      "name": "wclk",
+      "wave": "p..........",
+      "period": 1
+    },
+    {
+      "name": "wr_en",
+      "wave": "01....010.."
+    },
+    {
+      "name": "rd_en",
+      "wave": "0.....1...."
+    },
+    {
+      "name": "full",
+      "wave": "0....1.0..."
+    },
+    [
+      "HP=0",
+      {
+        "name": "wr_data_count",
+        "wave": "3.3333.3.33",
+        "data": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "3",
+          "2",
+          "1"
+        ]
+      },
+      {
+        "name": "almost_full",
+        "wave": "0...1....0."
+      },
+      {
+        "name": "prog_full",
+        "wave": "0...1....0."
+      },
+      {
+        "name": "prog_empty",
+        "wave": "1..0......1"
+      }
+    ],
+    [
+      "HP=1",
+      {
+        "name": "wr_data_count",
+        "wave": "3..3333.3.3",
+        "data": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "3",
+          "2"
+        ]
+      },
+      {
+        "name": "almost_full",
+        "wave": "0....1....0"
+      },
+      {
+        "name": "prog_full",
+        "wave": "0....1....0"
+      },
+      {
+        "name": "prog_empty",
+        "wave": "1...0......"
+      }
+    ]
+  ],
+  "head": {
+    "text": "FIFO-10   /   Status pipeline",
+    "tick": 4
+  },
+  "config": {
+    "hscale": 2
+  }
+}

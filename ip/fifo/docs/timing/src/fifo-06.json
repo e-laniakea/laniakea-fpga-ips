@@ -1,0 +1,61 @@
+{
+  "signal": [
+    {
+      "name": "wclk",
+      "wave": "p.....",
+      "period": 1
+    },
+    {
+      "name": "wr_en",
+      "wave": "010..."
+    },
+    {
+      "name": "din",
+      "wave": "x5x...",
+      "data": [
+        "77"
+      ]
+    },
+    {
+      "name": "rd_en",
+      "wave": "1....0"
+    },
+    {
+      "name": "wr_ack",
+      "wave": "0.10.."
+    },
+    {
+      "name": "wr_data_count",
+      "wave": "33.333",
+      "data": [
+        "4",
+        "3",
+        "2",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "name": "valid",
+      "wave": "01...."
+    },
+    {
+      "name": "dout",
+      "wave": "x77777",
+      "data": [
+        "11",
+        "22",
+        "33",
+        "44",
+        "77"
+      ]
+    }
+  ],
+  "head": {
+    "text": "FIFO-06   /   Concurrent read and write",
+    "tick": 10
+  },
+  "config": {
+    "hscale": 2
+  }
+}

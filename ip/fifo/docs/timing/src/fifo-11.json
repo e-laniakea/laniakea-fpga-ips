@@ -1,0 +1,88 @@
+{
+  "signal": [
+    {
+      "name": "wclk",
+      "wave": "p.........",
+      "period": 1
+    },
+    [
+      "8 to 32",
+      {
+        "name": "wr_en",
+        "wave": "1...0....."
+      },
+      {
+        "name": "din",
+        "wave": "5555x.....",
+        "data": [
+          "11",
+          "22",
+          "33",
+          "44"
+        ]
+      },
+      {
+        "name": "empty",
+        "wave": "1...0.1..."
+      },
+      {
+        "name": "rd_en",
+        "wave": "0....1...."
+      },
+      {
+        "name": "dout",
+        "wave": "x.....7x..",
+        "data": [
+          "11223344"
+        ]
+      },
+      {
+        "name": "valid",
+        "wave": "0.....10.."
+      }
+    ],
+    [
+      "32 to 8",
+      {
+        "name": "wr_en",
+        "wave": "10........"
+      },
+      {
+        "name": "din",
+        "wave": "5x........",
+        "data": [
+          "11223344"
+        ]
+      },
+      {
+        "name": "empty",
+        "wave": "10.......1"
+      },
+      {
+        "name": "rd_en",
+        "wave": "0....1...."
+      },
+      {
+        "name": "dout",
+        "wave": "x.....7777",
+        "data": [
+          "11",
+          "22",
+          "33",
+          "44"
+        ]
+      },
+      {
+        "name": "valid",
+        "wave": "0.....1..."
+      }
+    ]
+  ],
+  "head": {
+    "text": "FIFO-11   /   Packing and splitting",
+    "tick": 5
+  },
+  "config": {
+    "hscale": 3
+  }
+}

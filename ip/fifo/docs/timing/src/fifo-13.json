@@ -1,0 +1,70 @@
+{
+  "signal": [
+    {
+      "name": "s_axis_aclk",
+      "wave": "p..........",
+      "period": 1
+    },
+    [
+      "Reset",
+      {
+        "name": "s_axis_aresetn",
+        "wave": "10........."
+      },
+      {
+        "name": "m_axis_aresetn",
+        "wave": "1.........."
+      },
+      {
+        "name": "rd_busy (sync)",
+        "wave": "0..1......."
+      }
+    ],
+    [
+      "S & Internal",
+      {
+        "name": "s_axis_tready",
+        "wave": "1..0......."
+      },
+      {
+        "name": "ram_pending",
+        "wave": "1...0......"
+      }
+    ],
+    [
+      "M Output",
+      {
+        "name": "m_axis_tvalid",
+        "wave": "1........0."
+      },
+      {
+        "name": "m_axis_tready",
+        "wave": "0.......10."
+      },
+      {
+        "name": "m_axis_tdata",
+        "wave": "7........x.",
+        "data": [
+          "00A1"
+        ]
+      },
+      {
+        "name": "rd_data_count",
+        "wave": "3..33....3.",
+        "data": [
+          "3",
+          "2",
+          "1",
+          "0"
+        ]
+      }
+    ]
+  ],
+  "head": {
+    "text": "FIFO-13   /   AXIS S-only synchronous reset under M stall",
+    "tick": 1
+  },
+  "config": {
+    "hscale": 2
+  }
+}

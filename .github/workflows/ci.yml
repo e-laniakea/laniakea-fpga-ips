@@ -1,0 +1,120 @@
+name: RTL CI (Icarus Verilog & Docs)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  fifo:
+    name: FIFO (Icarus 224-matrix + FWFT + AXIS reset)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Icarus Verilog
+        run: sudo apt-get update && sudo apt-get install -y iverilog
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - name: Verilog-2001 strict lint
+        working-directory: ip/fifo
+        run: iverilog -g2001 -Wall -s config_fifo_axis -o /tmp/fifo_lint.vvp rtl/*.v
+      - name: Run 224-config matrix & FWFT state-graph model
+        working-directory: ip/fifo
+        run: python3 scripts/run_matrix.py
+      - name: Run 8 independent AXIS reset & RDC window checks
+        working-directory: ip/fifo
+        run: python3 scripts/run_axis_reset.py
+
+  serial:
+    name: UART/SPI/I2C (Dual-mode Verilog-2001 lint)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Icarus Verilog
+        run: sudo apt-get update && sudo apt-get install -y iverilog
+      - name: Default & SERIAL_SAFE_FSM strict lint
+        working-directory: ip/serial
+        run: |
+          RTL=$(find rtl -name '*.v' | sort)
+          iverilog -g2001 -Wall -I rtl/common -s serial_subsys_apb -o /tmp/ser0.vvp $RTL
+          iverilog -g2001 -Wall -I rtl/common -DSERIAL_SAFE_FSM=1 -s serial_subsys_apb -o /tmp/ser1.vvp $RTL
+
+  fft:
+    name: FFT (ROM 0-ULP + 14-config Icarus regression)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Icarus Verilog
+        run: sudo apt-get update && sudo apt-get install -y iverilog
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - name: Install NumPy
+        run: pip install numpy
+      - name: Verify twiddle ROM (0-ULP, TW_W=8..25)
+        working-directory: ip/fft
+        run: python3 scripts/gen_twiddle_rom.py --check
+      - name: Run 14-config Icarus FFT/IFFT regression (84 frames)
+        working-directory: ip/fft
+        run: python3 scripts/run_oss_sim.py
+
+  docs:
+    name: WaveDrom (22 SVGs) & Markdown link integrity
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - name: Validate WaveDrom assets & local Markdown links
+        run: |
+          python3 - <<'EOF'
+          import json, re, xml.etree.ElementTree as ET
+          from pathlib import Path
+
+          wave_sets = [
+              (Path("ip/fifo/docs/timing"), 13),
+              (Path("ip/serial/docs/timing"), 1),
+              (Path("ip/fft/docs/timing"), 8),
+          ]
+          for root, exp_n in wave_sets:
+              src = sorted((root / "src").glob("*.json"))
+              assert len(src) == exp_n, f"{root}: expected {exp_n}, got {len(src)}"
+              for p in src:
+                  json.loads(p.read_text(encoding="utf-8"))
+                  svg = root / "svg" / p.with_suffix(".svg").name
+                  assert svg.is_file() and svg.stat().st_size > 0, f"Missing {svg}"
+                  tree = ET.fromstring(svg.read_text(encoding="utf-8"))
+                  assert tree.tag.endswith("svg"), f"Invalid SVG root in {svg}"
+
+          md_files = [
+              Path("README.md"),
+              Path("README_CN.md"),
+              Path("ip/fifo/README.md"),
+              Path("ip/fifo/README_CN.md"),
+              Path("ip/fifo/docs/ARCHITECTURE.md"),
+              Path("ip/fifo/docs/ARCHITECTURE_CN.md"),
+              Path("ip/fifo/docs/TIMING_DIAGRAMS.md"),
+              Path("ip/fifo/docs/TIMING_DIAGRAMS_CN.md"),
+              Path("ip/serial/README.md"),
+              Path("ip/serial/README_CN.md"),
+              Path("ip/fft/README.md"),
+              Path("ip/fft/README_CN.md"),
+              Path("ip/fft/docs/ARCHITECTURE.md"),
+              Path("ip/fft/docs/ARCHITECTURE_CN.md"),
+              Path("ip/fft/docs/TIMING_DIAGRAMS.md"),
+              Path("ip/fft/docs/TIMING_DIAGRAMS_CN.md"),
+              Path("ip/fft/CHANGELOG.md"),
+          ]
+          for p in md_files:
+              txt = p.read_text(encoding="utf-8")
+              for m in re.finditer(r"!?\[[^\]]*\]\(([^)]+)\)", txt):
+                  tgt = m.group(1).split("#")[0].strip()
+                  if not tgt or tgt.startswith(("http://", "https://")):
+                      continue
+                  resolved = (p.parent / tgt).resolve()
+                  assert resolved.exists(), f"Broken link in {p}: {tgt}"
+          print("Validated 22 WaveDrom JSON/SVG pairs and all Markdown links.")
+          EOF

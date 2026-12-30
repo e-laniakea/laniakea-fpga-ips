@@ -1,0 +1,67 @@
+{
+  "signal": [
+    {
+      "name": "wclk",
+      "wave": "p.......",
+      "period": 1
+    },
+    {
+      "name": "wr_en",
+      "wave": "1...010."
+    },
+    {
+      "name": "din",
+      "wave": "5555x5x.",
+      "data": [
+        "22",
+        "33",
+        "44",
+        "55",
+        "77"
+      ]
+    },
+    {
+      "name": "full",
+      "wave": "0..1.0.."
+    },
+    {
+      "name": "wr_ack",
+      "wave": "1...0.10"
+    },
+    {
+      "name": "overflow",
+      "wave": "0...10.."
+    },
+    {
+      "name": "rd_en",
+      "wave": "0...1..."
+    },
+    {
+      "name": "wr_data_count",
+      "wave": "3333.3.3",
+      "data": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "3",
+        "2"
+      ]
+    },
+    {
+      "name": "",
+      "wave": "0.......",
+      "node": "...ab..."
+    }
+  ],
+  "head": {
+    "text": "FIFO-08   /   Overflow and recovery",
+    "tick": 6
+  },
+  "config": {
+    "hscale": 2
+  },
+  "edge": [
+    "a~>b +1"
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "signal": [
+    {
+      "name": "wclk",
+      "wave": "p......",
+      "period": 1
+    },
+    {
+      "name": "rd_en",
+      "wave": "1...0.."
+    },
+    {
+      "name": "empty",
+      "wave": "0..1..."
+    },
+    {
+      "name": "valid",
+      "wave": "1...0.."
+    },
+    {
+      "name": "dout",
+      "wave": "7777x..",
+      "data": [
+        "11",
+        "22",
+        "33",
+        "44"
+      ]
+    },
+    {
+      "name": "underflow",
+      "wave": "0...10."
+    },
+    {
+      "name": "rd_data_count",
+      "wave": "3333...",
+      "data": [
+        "3",
+        "2",
+        "1",
+        "0"
+      ]
+    }
+  ],
+  "head": {
+    "text": "FIFO-09   /   Underflow",
+    "tick": 11
+  },
+  "config": {
+    "hscale": 2
+  }
+}

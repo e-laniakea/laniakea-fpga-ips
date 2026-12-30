@@ -1,0 +1,66 @@
+{
+  "signal": [
+    {
+      "name": "wclk",
+      "wave": "p.........",
+      "period": 1
+    },
+    {
+      "name": "wr_en",
+      "wave": "01...0...."
+    },
+    {
+      "name": "din",
+      "wave": "x5555x....",
+      "data": [
+        "11",
+        "22",
+        "33",
+        "44"
+      ]
+    },
+    {
+      "name": "rd_data_count",
+      "wave": "3.3333.333",
+      "data": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "3",
+        "2",
+        "1"
+      ]
+    },
+    {
+      "name": "empty",
+      "wave": "1...0....."
+    },
+    {
+      "name": "valid",
+      "wave": "0...1....."
+    },
+    {
+      "name": "dout",
+      "wave": "x...7..777",
+      "data": [
+        "11",
+        "22",
+        "33",
+        "44"
+      ]
+    },
+    {
+      "name": "rd_en",
+      "wave": "0.....1..."
+    }
+  ],
+  "head": {
+    "text": "FIFO-04   /   First word fall through",
+    "tick": 4
+  },
+  "config": {
+    "hscale": 2
+  }
+}

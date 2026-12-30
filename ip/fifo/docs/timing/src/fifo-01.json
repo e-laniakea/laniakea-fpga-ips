@@ -1,0 +1,40 @@
+{
+  "signal": [
+    {
+      "name": "wclk",
+      "wave": "p........",
+      "period": 1
+    },
+    {
+      "name": "wrst_n",
+      "wave": "01......."
+    },
+    {
+      "name": "wr_rst_busy",
+      "wave": "1....0..."
+    },
+    {
+      "name": "full",
+      "wave": "1....0..."
+    },
+    {
+      "name": "empty",
+      "wave": "1.....0.."
+    },
+    {
+      "name": "wr_en",
+      "wave": "0....10.."
+    },
+    {
+      "name": "wr_ack",
+      "wave": "0.....10."
+    }
+  ],
+  "head": {
+    "text": "FIFO-01   /   Reset release (RDC-free sync bridge)",
+    "tick": 1
+  },
+  "config": {
+    "hscale": 2
+  }
+}

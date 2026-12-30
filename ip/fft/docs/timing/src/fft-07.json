@@ -1,0 +1,16 @@
+{
+  "reg": [
+    { "bits": 14, "name": "L0.Re [13:0]",   "type": 5 },
+    { "bits": 14, "name": "L0.Im [27:14]",  "type": 4 },
+    { "bits": 14, "name": "L1.Re [41:28]",  "type": 5 },
+    { "bits": 14, "name": "L1.Im [55:42]",  "type": 4 },
+    { "bits": 14, "name": "L2.Re [69:56]",  "type": 5 },
+    { "bits": 14, "name": "L2.Im [83:70]",  "type": 4 },
+    { "bits": 14, "name": "L3.Re [97:84]",  "type": 5 },
+    { "bits": 14, "name": "L3.Im [111:98]", "type": 4 }
+  ],
+  "config": { "lanes": 2, "bits": 112, "hspace": 820, "fontsize": 11 },
+  "head": {
+    "text": "FFT-07   /   AMBA 8-Bit Byte-Aligned TDATA Lane Packing (Example: P=4, W_IN=14 -> 112b; for P=1, W_IN=14 -> [31:28]=4'b0)"
+  }
+}

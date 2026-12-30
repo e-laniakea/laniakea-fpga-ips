@@ -1,0 +1,39 @@
+# Build, simulation, and synthesis outputs
+build/
+work/
+.Xil/
+.gen/
+.srcs/
+xsim.dir/
+webtalk*
+transcript
+tr_db.log
+vsim.wlf
+modelsim.ini
+*.wlf
+*.jou
+*.log
+*.str
+*.ucdb
+*.vcd
+*.fst
+*.vvp
+*.pb
+*.dcp
+*.bit
+*.rpt
+*.rst
+*.backup.*
+
+# Python & OS / Editor
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+
+# Local raw captures and temporary directories
+ip/fifo/results/rev4/archive/
+ip/fft/demo/

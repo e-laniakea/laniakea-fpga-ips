@@ -1,0 +1,78 @@
+{
+  "signal": [
+    {
+      "name": "wclk",
+      "wave": "p........",
+      "period": 1
+    },
+    {
+      "name": "rd_en",
+      "wave": "0..1....0"
+    },
+    [
+      "Standard",
+      {
+        "name": "empty",
+        "wave": "0......1."
+      },
+      {
+        "name": "valid",
+        "wave": "0...1...0"
+      },
+      {
+        "name": "dout",
+        "wave": "x...7777x",
+        "data": [
+          "11",
+          "22",
+          "33",
+          "44"
+        ]
+      },
+      {
+        "name": "underflow",
+        "wave": "0.......1"
+      }
+    ],
+    [
+      "FWFT",
+      {
+        "name": "empty",
+        "wave": "10.....1."
+      },
+      {
+        "name": "valid",
+        "wave": "01.....0."
+      },
+      {
+        "name": "dout",
+        "wave": "x7..777x.",
+        "data": [
+          "11",
+          "22",
+          "33",
+          "44"
+        ]
+      },
+      {
+        "name": "underflow",
+        "wave": "0.......1"
+      }
+    ],
+    {
+      "name": "",
+      "wave": "0........",
+      "node": "...ab...."
+    }
+  ],
+  "head": {
+    "text": "FIFO-05   /   Standard vs. FWFT",
+    "tick": 7
+  },
+  "config": {
+    "hscale": 2
+  },
+  "edge": [
+    "a~>b +1"
+  ]
+}

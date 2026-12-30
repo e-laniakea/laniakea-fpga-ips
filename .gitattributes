@@ -1,0 +1,65 @@
+* text=auto eol=lf
+*.v text eol=lf
+*.vh text eol=lf
+*.sv text eol=lf
+*.xdc text eol=lf
+*.tcl text eol=lf
+*.py text eol=lf
+*.ps1 text eol=lf
+*.md text eol=lf
+*.csv text eol=lf
+*.txt text eol=lf
+*.json text eol=lf
+*.svg text eol=lf
+*.yml text eol=lf
+*.png binary
+*.gz binary
+*.zip binary
+
+# Preserve exact byte sequences for Config_ip_fifo rev4 board/replay fixtures
+/ip/fifo/bench/compare.py text eol=crlf
+/ip/fifo/bench/vivado/check_cdc.tcl text eol=crlf
+/ip/fifo/demo/campaign/sim/expected.json text eol=crlf
+/ip/fifo/demo/campaign/sim/expected_strict.json text eol=crlf
+/ip/fifo/demo/campaign_extra/fx_banks.v text eol=crlf
+/ip/fifo/demo/measurements/base_timing.csv text eol=crlf
+/ip/fifo/demo/rev4/legacy/async_strict.v text eol=crlf
+/ip/fifo/demo/rev4/legacy/fifo_fx.v text eol=crlf
+/ip/fifo/demo/rev4/legacy/matrix_core.v text eol=crlf
+/ip/fifo/demo/rev4/legacy/sync_batch.v text eol=crlf
+/ip/fifo/results/axis_reset_summary.txt text eol=crlf
+/ip/fifo/results/cdc_summary.txt text eol=crlf
+/ip/fifo/results/depth_cases_metrics.csv text eol=crlf
+/ip/fifo/results/formal_summary.txt text eol=crlf
+/ip/fifo/results/hardware_metrics.csv text eol=crlf
+/ip/fifo/results/matrix_summary.txt text eol=crlf
+/ip/fifo/results/mutation_summary.txt text eol=crlf
+/ip/fifo/results/rev4/axis0.csv text eol=crlf
+/ip/fifo/results/rev4/axis1.csv text eol=crlf
+/ip/fifo/results/rev4/axis2.csv text eol=crlf
+/ip/fifo/results/rev4/axis3.csv text eol=crlf
+/ip/fifo/results/rev4/axis4.csv text eol=crlf
+/ip/fifo/results/rev4/axis5.csv text eol=crlf
+/ip/fifo/results/rev4/axis6.csv text eol=crlf
+/ip/fifo/results/rev4/axis7.csv text eol=crlf
+/ip/fifo/results/rev4/axis_reset_summary.txt text eol=crlf
+/ip/fifo/results/rev4/board.csv text eol=crlf
+/ip/fifo/results/rev4/depth_hp0.csv text eol=crlf
+/ip/fifo/results/rev4/depth_hp1.csv text eol=crlf
+/ip/fifo/results/rev4/formal_summary.txt text eol=crlf
+/ip/fifo/results/rev4/legacy/expected.json text eol=crlf
+/ip/fifo/results/rev4/legacy/expected_strict.json text eol=crlf
+/ip/fifo/results/rev4/legacy/implementation.csv text eol=crlf
+/ip/fifo/results/rev4/legacy/reference.json text eol=crlf
+/ip/fifo/results/rev4/matrix_summary.txt text eol=crlf
+/ip/fifo/results/rev4/mutation_summary.txt text eol=crlf
+/ip/fifo/results/rev4/ooc/manifest.json text eol=crlf
+/ip/fifo/results/rev4/ooc/summary.txt text eol=crlf
+/ip/fifo/results/rev4/sweep_summary.txt text eol=crlf
+/ip/fifo/results/rev4/uvm.json text eol=crlf
+/ip/fifo/results/route_metrics.csv text eol=crlf
+/ip/fifo/results/sweep_summary.txt text eol=crlf
+/ip/fifo/rtl/config_fifo.v text eol=crlf
+/ip/fifo/rtl/fifo_rptr_ctrl.v text eol=crlf
+/ip/fifo/rtl/fifo_wptr_ctrl.v text eol=crlf
+/ip/fifo/scripts/run_benchmark.ps1 text eol=crlf

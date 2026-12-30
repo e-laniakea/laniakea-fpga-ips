@@ -1,0 +1,58 @@
+{
+  "signal": [
+    {
+      "name": "wclk",
+      "wave": "p......",
+      "period": 1
+    },
+    {
+      "name": "rd_en",
+      "wave": "0.1...."
+    },
+    {
+      "name": "empty",
+      "wave": "0.....1"
+    },
+    {
+      "name": "rd_data_count",
+      "wave": "33.3333",
+      "data": [
+        "3",
+        "4",
+        "3",
+        "2",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "name": "dout",
+      "wave": "x..7777",
+      "data": [
+        "11",
+        "22",
+        "33",
+        "44"
+      ]
+    },
+    {
+      "name": "valid",
+      "wave": "0..1..."
+    },
+    {
+      "name": "",
+      "wave": "0......",
+      "node": "..ab..."
+    }
+  ],
+  "head": {
+    "text": "FIFO-03   /   Standard read",
+    "tick": 8
+  },
+  "config": {
+    "hscale": 2
+  },
+  "edge": [
+    "a~>b +1"
+  ]
+}

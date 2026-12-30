@@ -1,0 +1,8 @@
+top,part,luts,ffs,lutram,bram,dsp,latches,ooc_wns_ns,ooc_whs_ns,ooc_fmax_mhz,io_wns_ns,io_fmax_mhz,xdcb5_warns,ooc_crit_warns,io_meth_warns,rst_clr_matched,sync_d_matched
+uart_apb,xc7a35tcpg236-1,435,308,16,0,0,0,4.369,0.130,177.59,2.658,136.20,0,0,0,2,1
+spi_master_apb,xc7a35tcpg236-1,393,266,16,0,0,0,3.956,0.130,165.45,3.051,143.91,0,0,0,2,1
+spi_slave_apb,xc7a35tcpg236-1,284,220,16,0,0,0,4.573,0.130,184.26,1.895,123.38,0,0,0,2,3
+i2c_master_apb,xc7a35tcpg236-1,887,379,20,0,0,0,2.954,0.130,141.92,2.818,139.24,0,0,0,2,2
+i2c_slave_apb,xc7a35tcpg236-1,377,240,16,0,0,0,4.595,0.130,185.01,2.693,136.86,0,0,0,2,2
+serial_subsys_apb,xc7a35tcpg236-1,2403,1410,84,0,0,0,1.975,0.130,124.61,1.556,118.43,0,0,0,2,9
+serial_subsys_apb_safe,xc7a35tcpg236-1,2512,1421,84,0,0,0,2.952,0.130,141.88,1.560,118.48,0,0,0,2,9
